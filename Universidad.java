@@ -11,6 +11,7 @@ public class Universidad  {
         cantidad = 0;
     
     }
+    
 
 
     public int getCantidad(){
@@ -107,6 +108,83 @@ public Estudiante[] obtenerEstudiantes() {
 
     return estudiantes;
 }
+
+
+
+public static int contarEstudiantesRecursivo(Estudiante[] estudiantes, String carrera, int indice) {
+
+    if (indice == estudiantes.length) {
+        return 0;
+    }
+
+    int suma = 0;
+
+    Estudiante e = estudiantes[indice];
+
+    if (e != null) {
+        for (int i = 0; i < e.cantidadC; i++) {
+            if (e.carrera[i].getNombre().equalsIgnoreCase(carrera)) {
+                suma = 1;
+                break;
+            }
+        }
+    }
+
+    return suma + contarEstudiantesRecursivo(estudiantes, carrera, indice + 1);
+}
+
+
+
+public static int contarEstudiantesIterativo(Estudiante[] estudiantes, String carrera) {
+    int contador = 0;
+
+    for (Estudiante e : estudiantes) {
+        if (e != null) {
+            for (int i = 0; i < e.cantidadC; i++) {
+                if (e.carrera[i].getNombre().equalsIgnoreCase(carrera)) {
+                    contador++;
+                    break;
+                }
+            }
+        }
+    }
+    return contador;
+}
+
+
+
+public static Estudiante buscarEstudianteRecursivo(Estudiante[] estudiantes, String documento, int indice) {
+
+    if (indice == estudiantes.length) {
+        return null;
+    }
+
+    if (estudiantes[indice] != null && estudiantes[indice].getDni().equals(documento)) {
+        return estudiantes[indice];
+    }
+
+    return buscarEstudianteRecursivo(estudiantes, documento, indice + 1);
+}
+
+
+public Estudiante buscarEstudianteRecursivo(String dni) {
+    Estudiante[] est = obtenerEstudiantes();
+    return buscarEstudianteRecursivo(est, dni, 0);
+}
+
+
+
+public Estudiante buscarEstudianteIterativo(String dni) {
+    Estudiante[] est = obtenerEstudiantes();
+
+    for (Estudiante e : est) {
+        if (e.getDni().equals(dni)) {
+            return e;
+        }
+    }
+    return null;
+}
+
 
 
     

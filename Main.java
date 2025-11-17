@@ -1,10 +1,12 @@
+
+
 public class Main {
 
     public static void main(String[] args) {
 
-        Estudiante estudiante1 = new Estudiante("Mauricio", "Perez", 18, "47592154", 9.09, 1, 5);
+        Estudiante estudiante1 = new Estudiante("Mauricio", "Perez", 18, "47592154", 9.09, 1, 1);
 
-        Estudiante estudiante2 = new Estudiante("Mariano", "Lopez", 22, "42334502", 10, 1, 3);
+        Estudiante estudiante2 = new Estudiante("Mariano", "Lopez", 22, "42334502", 10, 1, 1);
         Universidad universidad = new Universidad("UNVIME", "Barrio Los Poetas", 2000);
         Profesor profesor1 = new Profesor("German", "Benavidez", 42, "32192012", "Contador", "2015", 1);
         Profesor profesor2 = new Profesor("Ileana", "Gutierrez", 38, "32910201", "Ingles y Frances", "2021", 1);
@@ -60,7 +62,24 @@ public class Main {
             System.out.println(e);
         }
 
-        estudiante1.calcularPromedioIterativo(2);
+        System.out.println("\n--- CONTAR ESTUDIANTES EN PROGRAMACION ---");
+        Estudiante[] ests = universidad.obtenerEstudiantes();
+        System.out.println("Recursivo: " +
+                Universidad.contarEstudiantesRecursivo(ests, "Programacion", 0));
+        System.out.println("Iterativo: " +
+                Universidad.contarEstudiantesIterativo(ests, "Programacion"));
+
+       
+                System.out.println("PROMEDIO RECURSIVO: " + estudiante1.promedioRecursivo());
+System.out.println("PROMEDIO ITERATIVO: " + estudiante1.promedioIterativo());
+
+Estudiante encontrado = Universidad.buscarEstudianteRecursivo(universidad.obtenerEstudiantes(), "47592154", 0);
+
+if (encontrado != null) {
+    System.out.println("Encontrado: " + encontrado.obtenerInformacionCompleta());
+} else {
+    System.out.println("No existe el estudiante");
+}
 
     }
 
